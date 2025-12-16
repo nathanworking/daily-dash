@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Cal Sans';
+  src: url('/fonts/CalSans-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* OKLCH Color System */
+  --color-background: oklch(0.13 0.005 260);
+  --color-foreground: oklch(0.95 0 0);
+  --color-card: oklch(0.18 0.005 260);
+  --color-card-hover: oklch(0.20 0.006 260);
+  --color-border: oklch(0.28 0.01 260);
+  --color-border-subtle: oklch(0.24 0.008 260);
+  --color-muted: oklch(0.25 0.005 260);
+  --color-muted-foreground: oklch(0.55 0 0);
+  --color-secondary: oklch(0.22 0.005 260);
+
+  /* Semantic Colors */
+  --color-hero: oklch(0.70 0.18 45);
+  --color-hero-glow: oklch(0.70 0.18 45 / 0.12);
+  --color-evening: oklch(0.60 0.12 160);
+  --color-evening-muted: oklch(0.60 0.12 160 / 0.12);
+  --color-personal: oklch(0.65 0.14 350);
+  --color-personal-muted: oklch(0.65 0.14 350 / 0.10);
+  --color-energy: oklch(0.55 0.10 220);
+
+  /* Fonts */
+  --font-cal: 'Cal Sans', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'SF Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    @apply h-screen w-screen overflow-hidden bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .font-cal {
+    font-family: var(--font-cal);
+  }
+
+  .task-card {
+    @apply transition-all duration-200 ease-out cursor-pointer;
+  }
+
+  .task-card:hover {
+    @apply border-muted-foreground/30 bg-card-hover;
+    transform: scale(1.01);
+    box-shadow: 0 4px 20px -4px oklch(0 0 0 / 0.4);
+  }
+
+  .task-card:hover .task-num {
+    @apply text-hero;
+  }
+}
